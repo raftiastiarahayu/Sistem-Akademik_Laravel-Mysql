@@ -1,0 +1,43 @@
+@extends('layouts.app')
+@section('title', 'Edit Mata Kuliah')
+
+@section('content')
+    <div class="mb-6">
+        <a href="{{ route('matakuliah.index') }}" class="text-blue-600 text-sm flex items-center gap-1 mb-4">← Kembali ke
+            Mata Kuliah</a>
+        <h1 class="text-2xl font-bold text-gray-800">Edit Mata Kuliah</h1>
+    </div>
+
+    <div class="card p-8" style="max-width:560px">
+        <form method="POST" action="{{ route('matakuliah.update', $matakuliah->id_matakuliah) }}">
+            @csrf @method('PUT')
+            <div class="mb-5">
+                <label>Nama Mata Kuliah</label>
+                <input type="text" name="nama_matakuliah"
+                    value="{{ old('nama_matakuliah', $matakuliah->nama_matakuliah) }}">
+                @error('nama_matakuliah')<p style="color:#ef4444;font-size:12px;margin-top:4px">{{ $message }}</p>@enderror
+            </div>
+            <div class="mb-5">
+                <label>Jumlah SKS</label>
+                <select name="sks">
+                    @foreach([1, 2, 3, 4, 5, 6] as $s)
+                        <option value="{{ $s }}" {{ old('sks', $matakuliah->sks) == $s ? 'selected' : '' }}>{{ $s }} SKS</option>
+                    @endforeach
+                </select>
+                @error('sks')<p style="color:#ef4444;font-size:12px;margin-top:4px">{{ $message }}</p>@enderror
+            </div>
+            <div class="mb-6">
+                <label>Jurusan</label>
+                <select name="id_jurusan">
+                    @foreach($jurusans as $j)
+                        <option value="{{ $j->id_jurusan }}" {{ old('id_jurusan', $matakuliah->id_jurusan) == $j->id_jurusan ? 'selected' : '' }}>
+                            {{ $j->nama_jurusan }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('id_jurusan')<p style="color:#ef4444;font-size:12px;margin-top:4px">{{ $message }}</p>@enderror
+            </div>
+            <button type="submit" class="btn-primary w-full" style="padding:12px">Perbarui Mata Kuliah</button>
+        </form>
+    </div>
+@endsection
